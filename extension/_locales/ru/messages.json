@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "NoShorts — YouTube без лишнего"
+  },
+  "description": {
+    "message": "Скрывайте Shorts и рекламу, показывайте оценку дизлайков и смотрите видео в плавающем окне."
+  },
+  "action": {
+    "message": "NoShorts — настройки"
+  }
+}

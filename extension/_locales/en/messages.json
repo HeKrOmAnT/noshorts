@@ -1,0 +1,11 @@
+{
+  "name": {
+    "message": "NoShorts — Customize YouTube"
+  },
+  "description": {
+    "message": "Hide Shorts and ads, show estimated dislikes, and watch videos in picture-in-picture."
+  },
+  "action": {
+    "message": "NoShorts — Settings"
+  }
+}

@@ -1,0 +1,10 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict');
+(async()=>{let handler, change, calls=0, enabled, dislikes=true, consent=true, fail=false, shorts=true;
+const event=(fn)=>({addListener:fn});
+const ctx={console,Date,Map,AbortSignal,encodeURIComponent,fetch:async()=>{calls++;return {ok:!fail,json:async()=>({dislikes:42})}},chrome:{runtime:{onMessage:event(fn=>handler=fn),onInstalled:event(()=>{}),onStartup:event(()=>{})},storage:{local:{get:async d=>({...d,dislikes,dislikesConsent:consent,ads:false,shorts})},onChanged:event(fn=>change=fn)},declarativeNetRequest:{updateEnabledRulesets:async p=>{enabled=p;}}}};
+vm.runInNewContext(fs.readFileSync(require('path').join(__dirname,'../extension/background.js'),'utf8'),ctx);
+const request=(id,url='https://www.youtube.com/watch?v='+id)=>new Promise(resolve=>{const ok=handler({type:'ns-votes',id},{url},resolve);if(!ok)resolve(null)});
+assert.equal((await request('abcdefghijk')).dislikes,42);assert.equal((await request('abcdefghijk')).dislikes,42);assert.equal(calls,1);
+assert.equal(await request('abc'),null);assert.equal(await request('abcdefghijk','https://example.com/'),null);dislikes=false;assert.equal(await request('zyxwvutsrqp'),null);assert.equal(calls,1);
+dislikes=true;consent=false;assert.equal(await request('zyxwvutsrqp'),null);assert.equal(calls,1);consent=true;fail=true;assert.equal(await request('zyxwvutsrqp'),null);assert.equal(calls,2);change({ads:{newValue:false}},'local');await new Promise(r=>setTimeout(r,0));assert.equal(enabled.disableRulesetIds[0],'ad_network');assert.equal(enabled.enableRulesetIds[0],'shorts_navigation');shorts=false;change({shorts:{newValue:false}},'local');await new Promise(r=>setTimeout(r,0));assert.ok(enabled.disableRulesetIds.includes('shorts_navigation'));shorts=true;change({shorts:{newValue:true}},'local');await new Promise(r=>setTimeout(r,0));assert.ok(enabled.enableRulesetIds.includes('shorts_navigation'));
+console.log('Service worker mock: validation, cache, disabled preference, API failure, independent ad and Shorts ruleset toggles passed');})().catch(e=>{console.error(e);process.exitCode=1});

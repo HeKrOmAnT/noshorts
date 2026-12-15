@@ -1,0 +1,69 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_name__",
+  "version": "0.4.0",
+  "description": "__MSG_description__",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://youtube.com/*",
+    "*://www.youtube.com/*",
+    "*://m.youtube.com/*",
+    "https://returnyoutubedislikeapi.com/*"
+  ],
+  "action": {
+    "default_title": "__MSG_action__",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "shorts_navigation",
+        "enabled": true,
+        "path": "rules.json"
+      },
+      {
+        "id": "ad_network",
+        "enabled": true,
+        "path": "ad-rules.json"
+      }
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://youtube.com/*",
+        "*://www.youtube.com/*",
+        "*://m.youtube.com/*"
+      ],
+      "css": [
+        "filter.css"
+      ],
+      "js": [
+        "filter.js",
+        "features.js"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "author": "HeKrOmAnT",
+  "minimum_chrome_version": "120",
+  "default_locale": "en"
+}

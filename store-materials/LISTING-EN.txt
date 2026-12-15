@@ -1,0 +1,22 @@
+NAME
+NoShorts — Customize YouTube
+
+SHORT DESCRIPTION
+Hide Shorts and ads, show estimated dislikes, and watch videos in picture-in-picture.
+
+DESCRIPTION
+NoShorts helps you customize your YouTube viewing experience without replacing the familiar player.
+
+• Block Shorts: hide short-form shelves, cards and navigation entries; block direct Shorts links.
+• Filter ads: block known ad requests, hide ad elements and attempt to skip player ads.
+• Estimated dislikes: show approximate counts in the original dislike button using Return YouTube Dislike.
+• Picture-in-picture: open videos, including music videos, in a floating window when supported by your browser and the video.
+• Independent controls, English and Russian, and light and dark themes. Your preferences are stored locally.
+
+All features are free. No required payments or extension account. Optional author support via Lava.
+
+Privacy: estimated dislikes are disabled by default. Only with your consent, the current video ID is sent over HTTPS to Return YouTube Dislike, which also receives normal network metadata including your IP address. Disable the feature at any time.
+
+Filtering depends on YouTube's changing interface; some Shorts or ads may remain. Dislike counts are estimates, not official YouTube statistics. NoShorts is independent of Google and YouTube.
+
+Made by @HeKrOmAnT

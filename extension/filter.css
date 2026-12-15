@@ -1,0 +1,32 @@
+/* Target dedicated components, not generic shelves containing normal videos. */
+html[data-ns-blocked] body { visibility: hidden !important; }
+html[data-ns-shorts] :is(ytd-reel-shelf-renderer, ytm-reel-shelf-renderer,
+ytd-reel-item-renderer, ytm-reel-item-renderer,
+ytm-shorts-lockup-view-model, yt-shorts-lockup-view-model,
+ytd-rich-shelf-renderer[is-shorts], ytm-rich-shelf-renderer[is-shorts],
+ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+ytd-rich-section-renderer:has(ytd-reel-shelf-renderer),
+ytm-rich-section-renderer:has(ytm-reel-shelf-renderer),
+ytd-rich-item-renderer:has(ytm-shorts-lockup-view-model),
+ytd-rich-item-renderer:has(yt-shorts-lockup-view-model),
+ytm-rich-item-renderer:has(ytm-shorts-lockup-view-model),
+[is-shorts][class*="shelf"],
+[data-ns-hidden="1"]) { display: none !important; }
+html[data-ns-shorts] :is(:is(ytd-rich-item-renderer,ytd-video-renderer,ytd-grid-video-renderer,ytd-compact-video-renderer,ytd-playlist-video-renderer,yt-lockup-view-model,ytm-rich-item-renderer,ytm-video-with-context-renderer,ytm-compact-video-renderer,ytm-video-renderer,ytm-grid-video-renderer,ytm-playlist-video-renderer,ytm-media-item):has(:is(a[href="/shorts"],a[href^="/shorts/"],a[href^="https://www.youtube.com/shorts/"],a[href^="https://m.youtube.com/shorts/"],[overlay-style="SHORTS" i],[data-style="SHORTS" i])),
+:is(ytd-guide-entry-renderer,ytd-mini-guide-entry-renderer,ytm-pivot-bar-item-renderer,yt-tab-shape,tp-yt-paper-tab,[role="tab"]):has(:is(a[href="/shorts"],a[href^="/shorts/"],a[href="/feed/shorts"],a[href$="/shorts"]))) { display:none !important; }
+
+/* Ad containers, never the main content player. */
+html[data-ns-ads] :is(ytd-ad-slot-renderer,ytd-promoted-sparkles-web-renderer,ytd-promoted-video-renderer,ytd-display-ad-renderer,ytd-in-feed-ad-layout-renderer,ytd-banner-promo-renderer,ytm-promoted-sparkles-web-renderer,ytm-promoted-video-renderer,ytm-ad-slot-renderer,ytm-display-ad-renderer,ytm-in-feed-ad-layout-renderer,#player-ads,#masthead-ad,.ytp-ad-overlay-container,.ytp-ad-image-overlay) {display:none!important;}
+html[data-ns-ads] :is(ytd-rich-item-renderer,ytm-rich-item-renderer):has(> #content > ytd-ad-slot-renderer,> ytm-ad-slot-renderer){display:none!important;}
+/* Extend the original dislike button, keeping its icon, events and accessibility. */
+button[data-ns-dislike], tp-yt-paper-icon-button[data-ns-dislike] { width:auto!important; min-width:0!important; padding-inline:12px!important; display:inline-flex!important; align-items:center!important; gap:6px!important; }
+[data-ns-dislike] > :is(.yt-spec-button-shape-next__button-text-content,.ytSpecButtonShapeNextButtonTextContent,yt-formatted-string#text) { display:none!important; }
+.ns-dislike-count { font:inherit; color:inherit; white-space:nowrap; }
+/* Use the player's own button sizing and hover treatment. */
+.ytp-right-controls .ns-pip-button { color:#fff; }
+.ytp-right-controls .ns-pip-button svg { display:block; }
+.ytp-right-controls .ns-pip-button:disabled { opacity:.4; cursor:default; }
+.ytp-right-controls:has(#ns-pip-button) .ytp-pip-button:not(#ns-pip-button) { display:none!important; }
+
+.ytp-right-controls .ns-pip-button{display:inline-flex!important;align-items:center;justify-content:center;}
+.ytp-right-controls .ns-pip-button svg{width:30px;height:30px;max-width:100%;max-height:100%;display:block;}
